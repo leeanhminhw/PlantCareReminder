@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:PlantCareReminder.ViewModels"
+             xmlns:conv="clr-namespace:PlantCareReminder.Converters"
+             x:Class="PlantCareReminder.MainPage">
+
+    <ContentPage.Resources>
+        <conv:BoolToColorConverter x:Key="BoolToColorConverter"/>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel/>
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Label Text="🌱 Plant Care Reminder"
+               FontSize="24"
+               HorizontalOptions="Center"/>
+
+        <!-- TwoWay Binding -->
+        <Entry Placeholder="Plant name"
+               Text="{Binding PlantName, Mode=TwoWay}"/>
+
+        <HorizontalStackLayout>
+            <Label Text="Needs Water"/>
+            <Switch IsToggled="{Binding NeedsWater, Mode=TwoWay}"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout>
+            <Label Text="Needs Fertilizer"/>
+            <Switch IsToggled="{Binding NeedsFertilizer, Mode=TwoWay}"/>
+        </HorizontalStackLayout>
+
+        <!-- Command Binding -->
+        <Button Text="Add Plant"
+                Command="{Binding AddPlantCommand}"/>
+
+        <!-- ObservableCollection Binding -->
+        <CollectionView ItemsSource="{Binding Plants}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="{Binding Name}"
+                               TextColor="{Binding NeedsWater,
+                               Converter={StaticResource BoolToColorConverter}}"/>
+                        <CheckBox IsChecked="{Binding NeedsWater}"/>
+                        <CheckBox IsChecked="{Binding NeedsFertilizer}"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- OneWay Binding -->
+        <Label Text="{Binding TotalPlants,
+                       StringFormat='Total plants: {0}'}"/>
+        <Label Text="{Binding PlantsNeedingCare,
+                       StringFormat='Plants needing care: {0}'}"/>
+
+    </VerticalStackLayout>
+</ContentPage>
