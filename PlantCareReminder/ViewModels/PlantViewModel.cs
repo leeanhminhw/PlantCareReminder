@@ -8,12 +8,19 @@ namespace PlantCareReminder.ViewModels;
 
 public partial class PlantViewModel : ObservableObject
 {
-    [ObservableProperty]
-    private string name;
+    [ObservableProperty] private string name;
 
-    [ObservableProperty]
-    private bool needsWater;
+    // Nhu cầu ban đầu (chỉ để hiển thị)
+    public bool NeedsWater { get; set; }
+    public bool NeedsFertilizer { get; set; }
 
-    [ObservableProperty]
-    private bool needsFertilizer;
+    // Checkbox hoàn thành
+    [ObservableProperty] private bool watered;
+    [ObservableProperty] private bool fertilized;
+
+    public DateTime CreatedAt { get; set; }
+
+    public bool IsFullyCared =>
+        (!NeedsWater || Watered) &&
+        (!NeedsFertilizer || Fertilized);
 }

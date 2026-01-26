@@ -10,21 +10,20 @@ namespace PlantCareReminder.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    // TwoWay Binding
     [ObservableProperty] private string plantName;
     [ObservableProperty] private bool needsWater;
     [ObservableProperty] private bool needsFertilizer;
 
-    // ObservableCollection Binding
     public ObservableCollection<PlantViewModel> Plants { get; } = new();
 
-    // OneWay Binding
     public int TotalPlants => Plants.Count;
 
-    public int PlantsNeedingCare =>
-        Plants.Count(p => p.NeedsWater || p.NeedsFertilizer);
+    public int CaredPlants =>
+        Plants.Count(p => p.IsFullyCared);
 
-    // Command Binding
+    public int PlantsNeedingCare =>
+        Plants.Count(p => !p.IsFullyCared);
+
     [RelayCommand]
     void AddPlant()
     {
@@ -35,7 +34,10 @@ public partial class MainViewModel : ObservableObject
         {
             Name = PlantName,
             NeedsWater = NeedsWater,
-            NeedsFertilizer = NeedsFertilizer
+            NeedsFertilizer = NeedsFertilizer,
+            Watered = false,
+            Fertilized = false,
+            CreatedAt = DateTime.Now
         });
 
         PlantName = string.Empty;
@@ -43,6 +45,7 @@ public partial class MainViewModel : ObservableObject
         NeedsFertilizer = false;
 
         OnPropertyChanged(nameof(TotalPlants));
+        OnPropertyChanged(nameof(CaredPlants));
         OnPropertyChanged(nameof(PlantsNeedingCare));
     }
 }

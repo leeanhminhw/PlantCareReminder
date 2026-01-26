@@ -6,7 +6,8 @@
              x:Class="PlantCareReminder.MainPage">
 
     <ContentPage.Resources>
-        <conv:BoolToColorConverter x:Key="BoolToColorConverter"/>
+        <conv:BoolToTextDecorationConverter x:Key="StrikeConverter"/>
+        <conv:PlantStatusToColorConverter x:Key="StatusColor"/>
     </ContentPage.Resources>
 
     <ContentPage.BindingContext>
@@ -19,44 +20,63 @@
                FontSize="24"
                HorizontalOptions="Center"/>
 
-        <!-- TwoWay Binding -->
         <Entry Placeholder="Plant name"
-               Text="{Binding PlantName, Mode=TwoWay}"/>
+               Text="{Binding PlantName}"/>
 
         <HorizontalStackLayout>
             <Label Text="Needs Water"/>
-            <Switch IsToggled="{Binding NeedsWater, Mode=TwoWay}"/>
+            <Switch IsToggled="{Binding NeedsWater}"/>
         </HorizontalStackLayout>
 
         <HorizontalStackLayout>
             <Label Text="Needs Fertilizer"/>
-            <Switch IsToggled="{Binding NeedsFertilizer, Mode=TwoWay}"/>
+            <Switch IsToggled="{Binding NeedsFertilizer}"/>
         </HorizontalStackLayout>
 
-        <!-- Command Binding -->
         <Button Text="Add Plant"
                 Command="{Binding AddPlantCommand}"/>
 
-        <!-- ObservableCollection Binding -->
         <CollectionView ItemsSource="{Binding Plants}">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <HorizontalStackLayout Spacing="10">
+                    <VerticalStackLayout Spacing="4">
+
                         <Label Text="{Binding Name}"
-                               TextColor="{Binding NeedsWater,
-                               Converter={StaticResource BoolToColorConverter}}"/>
-                        <CheckBox IsChecked="{Binding NeedsWater}"/>
-                        <CheckBox IsChecked="{Binding NeedsFertilizer}"/>
-                    </HorizontalStackLayout>
+                               FontAttributes="Bold"
+                               TextColor="{Binding IsFullyCared,
+                                   Converter={StaticResource StatusColor}}"/>
+
+                        <Label Text="{Binding CreatedAt,
+                               StringFormat='Added: {0:dd/MM/yyyy HH:mm}'}"
+                               FontSize="12"/>
+
+                        <HorizontalStackLayout IsVisible="{Binding NeedsWater}">
+                            <CheckBox IsChecked="{Binding Watered}"/>
+                            <Label Text="Watered"
+                                   TextDecorations="{Binding Watered,
+                                   Converter={StaticResource StrikeConverter}}"/>
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout IsVisible="{Binding NeedsFertilizer}">
+                            <CheckBox IsChecked="{Binding Fertilized}"/>
+                            <Label Text="Fertilized"
+                                   TextDecorations="{Binding Fertilized,
+                                   Converter={StaticResource StrikeConverter}}"/>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <!-- OneWay Binding -->
         <Label Text="{Binding TotalPlants,
-                       StringFormat='Total plants: {0}'}"/>
+               StringFormat='🌱 Total plants: {0}'}"/>
+
+        <Label Text="{Binding CaredPlants,
+               StringFormat='✅ Cared plants: {0}'}"/>
+
         <Label Text="{Binding PlantsNeedingCare,
-                       StringFormat='Plants needing care: {0}'}"/>
+               StringFormat='⚠️ Need care: {0}'}"/>
 
     </VerticalStackLayout>
 </ContentPage>

@@ -3,14 +3,17 @@ using System.Collections.Generic;
 using System.Text;
 
 using System.Globalization;
+using Microsoft.Maui.Controls;
 
 namespace PlantCareReminder.Converters;
 
-public class BoolToColorConverter : IValueConverter
+public class BoolToTextDecorationConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        return (bool)value ? Colors.Red : Colors.Green;
+        return value is bool b && b
+            ? TextDecorations.Strikethrough
+            : TextDecorations.None;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
